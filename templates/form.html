@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}{{ accion }} Producto{% endblock %}
+
+{% block content %}
+<div class="page-header mb-4">
+  <p class="page-label"><a href="{{ url_for('index') }}" class="back-link">← Volver</a></p>
+  <h1 class="page-title">{{ accion }} Producto</h1>
+</div>
+
+<div class="form-card">
+  {% if producto %}
+    <form method="POST" action="{{ url_for('actualizar', id=producto.id) }}">
+  {% else %}
+    <form method="POST" action="{{ url_for('crear') }}">
+  {% endif %}
+
+    <div class="row g-4">
+      <div class="col-md-6">
+        <label class="form-label-custom">Nombre del producto</label>
+        <input type="text" name="nombre" class="input-custom"
+               value="{{ producto.nombre if producto else '' }}"
+               placeholder="Ej. Laptop Dell XPS 13" required />
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label-custom">Categoría</label>
+        <input type="text" name="categoria" class="input-custom"
+               value="{{ producto.categoria if producto else '' }}"
+               placeholder="Ej. Laptops" required />
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label-custom">Precio (Bs.)</label>
+        <input type="number" name="precio" class="input-custom"
+               step="0.01" min="0"
+               value="{{ producto.precio if producto else '' }}"
+               placeholder="0.00" required />
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label-custom">Stock (unidades)</label>
+        <input type="number" name="stock" class="input-custom"
+               min="0"
+               value="{{ producto.stock if producto else '' }}"
+               placeholder="0" required />
+      </div>
+    </div>
+
+    <div class="form-footer mt-5">
+      <button type="submit" class="btn-submit">{{ accion }}</button>
+      <a href="{{ url_for('index') }}" class="btn-cancel">Cancelar</a>
+    </div>
+
+  </form>
+</div>
+{% endblock %}
